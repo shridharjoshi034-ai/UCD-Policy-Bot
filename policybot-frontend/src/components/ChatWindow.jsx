@@ -48,7 +48,7 @@ export default function ChatWindow() {
 
   // Measure the actual gap between the heading and the suggested questions
   // so the hero-state input lands exactly in that slot, instead of a guessed
-  // pixel offset — recomputed on resize and whenever the empty-state layout
+  // pixel offset - recomputed on resize and whenever the empty-state layout
   // (re)appears.
   useLayoutEffect(() => {
     if (started) return;
@@ -146,7 +146,7 @@ export default function ChatWindow() {
                 </p>
               </div>
 
-              {/* Reserves the gap the hero-state input actually sits in —
+              {/* Reserves the gap the hero-state input actually sits in -
                   height matches the composer bar's rendered footprint. */}
               <div ref={heroSlotRef} className="w-full max-w-2xl h-16 mb-6" />
 

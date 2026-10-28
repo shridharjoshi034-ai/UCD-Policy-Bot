@@ -324,7 +324,7 @@ def ingest_all_from_supabase(markdown_prefix: str = "markdown/") -> dict:
             total_chunks += len(points_to_upload)
             files_succeeded += 1
             pct = file_idx * 100 // total_files
-            log.info(f"  📝 File {file_idx}/{total_files} ({pct}%) — {filename}: {len(points_to_upload)} chunks ({len(md_content):,} chars)")
+            log.info(f"  📝 File {file_idx}/{total_files} ({pct}%) - {filename}: {len(points_to_upload)} chunks ({len(md_content):,} chars)")
 
     # ── Query Qdrant collection info for summary ───────────────────────────
     collection_info = {"total_vectors": 0, "unique_files": 0}

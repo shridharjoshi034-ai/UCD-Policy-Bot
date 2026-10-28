@@ -4,7 +4,7 @@ Ingestion Module
 Reads ALL markdown files from the Supabase bucket's `markdown/` folder,
 chunks them, embeds them, and upserts into Qdrant.
 
-No local file fallback — everything flows through Supabase Storage.
+No local file fallback - everything flows through Supabase Storage.
 The scraper uploads MD files to `markdown/`, and ingestion reads them back.
 """
 
@@ -37,7 +37,7 @@ def ingest() -> None:
 
     log.info("=" * 60)
     log.info(f"Qdrant: ucd_policies · {total_vecs:,} vectors across {unique_files} files")
-    log.info(f"Ingestion complete — {result['files_processed']} files processed, {result['total_chunks']} chunks upserted")
+    log.info(f"Ingestion complete - {result['files_processed']} files processed, {result['total_chunks']} chunks upserted")
     log.info("=" * 60)
 
 

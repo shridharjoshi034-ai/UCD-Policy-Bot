@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="/static/ucdsvg.svg">
 <link rel="alternate icon" href="/static/ucdsvg.svg">
 <style>
-  /* ── Light theme (default) — UCD brand palette ─────────────── */
+  /* ── Light theme (default) - UCD brand palette ─────────────── */
   :root {
   --bg: #FAFAFA;              /* UCD White */
   --surface: #FFFFFF;
@@ -754,7 +754,7 @@
           </div>
         </div>
         <div class="terminal" id="terminal">
-          <div class="log-line"><span class="prompt">$ </span><span class="log-info">Terminal ready — please sign in…</span></div>
+          <div class="log-line"><span class="prompt">$ </span><span class="log-info">Terminal ready - please sign in…</span></div>
         </div>
       </div>
     </div>
@@ -871,14 +871,14 @@ async function apiCall(method, path, body) {
     headers,
     body: body ? JSON.stringify(body) : undefined,
   });
-  // Handle 401 — token expired or invalid
+  // Handle 401 - token expired or invalid
   if (res.status === 401) {
     adminToken = '';
     sessionStorage.removeItem('policybot_admin_token');
     if (eventSource) { eventSource.close(); eventSource = null; }
     showLogin();
     document.getElementById('loginError').textContent = 'Session expired. Please log in again.';
-    throw new Error('Session expired — please log in again');
+    throw new Error('Session expired - please log in again');
   }
   const text = await res.text();
   let data;
@@ -930,7 +930,7 @@ async function checkStatus() {
     const ok = data.status === 'ok';
     updateConnectionUI(ok, data.message || data.bucket || '');
     if (ok) {
-      appendLogLine('info', '✅ Supabase connected — ' + data.message);
+      appendLogLine('info', '✅ Supabase connected - ' + data.message);
     }
   } catch (e) {
     updateConnectionUI(false, 'Cannot reach backend');
@@ -1296,7 +1296,7 @@ async function triggerIngestion() {
   try {
     await apiCall('POST', '/admin/ingest');
     switchToTab('terminal');
-    toast('Re-Ingestion started — switched to Live Terminal', 'success');
+    toast('Re-Ingestion started - switched to Live Terminal', 'success');
   } catch (e) {
     toast(e.message, 'error');
   } finally {
@@ -1306,7 +1306,7 @@ async function triggerIngestion() {
 }
 
 async function emptySupabaseBucket() {
-  if (!confirm('⚠️ Delete ALL files from the Supabase bucket?\n\nThis does NOT touch Qdrant — use "Delete All Files" if you want to clear both.\n\nType DELETE to confirm:')) return;
+  if (!confirm('⚠️ Delete ALL files from the Supabase bucket?\n\nThis does NOT touch Qdrant - use "Delete All Files" if you want to clear both.\n\nType DELETE to confirm:')) return;
   const typed = prompt('⚠️⚠️ This will delete every file in the bucket! Type DELETE to confirm:');
   if (typed !== 'DELETE') {
     toast('Empty bucket cancelled (must type DELETE exactly)', 'info');
@@ -1339,7 +1339,7 @@ async function triggerScrape() {
   try {
     await apiCall('POST', '/admin/scrape');
     switchToTab('terminal');
-    toast('Scraper started — switched to Live Terminal', 'success');
+    toast('Scraper started - switched to Live Terminal', 'success');
   } catch (e) {
     toast(e.message, 'error');
   } finally {
@@ -1354,7 +1354,7 @@ async function triggerScrapeAndIngest() {
   try {
     await apiCall('POST', '/admin/scrape-and-ingest');
     switchToTab('terminal');
-    toast('Scrape + Ingest started — switched to Live Terminal', 'success');
+    toast('Scrape + Ingest started - switched to Live Terminal', 'success');
   } catch (e) {
     toast(e.message, 'error');
   } finally {
@@ -1385,7 +1385,7 @@ async function stopAllProcesses() {
       toast('💥 Force-exiting backend!', 'error');
     }
   } catch (e) {
-    // Backend may already be dead — that's expected on 2nd/3rd click
+    // Backend may already be dead - that's expected on 2nd/3rd click
     if (stopClickCount >= 2) {
       toast('Backend is shutting down…', 'warning');
     } else {

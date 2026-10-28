@@ -236,7 +236,7 @@ class PolicyRAGPipeline:
             yield {"type": "token", "text": token}
 
         # Format citations from unique source files with Supabase signed URLs
-        # Prefer PDF versions over markdown — users want to see the original document
+        # Prefer PDF versions over markdown - users want to see the original document
         citations = []
         seen_files = set()
         for chunk in chunks:

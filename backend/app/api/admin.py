@@ -57,7 +57,7 @@ def _push_log(level: str, msg: str) -> None:
 
 
 def _emit_log(level: str, msg: str) -> None:
-    """Explicit helper — pushes directly to the log queue and prints to real stdout."""
+    """Explicit helper - pushes directly to the log queue and prints to real stdout."""
     _push_log(level, msg)
     # Print to real stdout so it appears in the terminal.
     # Use errors='replace' to handle Unicode emoji on Windows (cp1252).
@@ -145,7 +145,7 @@ class BatchDeleteRequest(BaseModel):
     file_paths: list[str]
 
 
-# ── Simple auth (local dev tool — not production security) ──────────────────
+# ── Simple auth (local dev tool - not production security) ──────────────────
 
 ADMIN_USERNAME = "admin"
 ADMIN_PASSWORD = "12345"
@@ -177,7 +177,7 @@ async def admin_logout(req: Request):
 
 
 def _require_auth(request: Request):
-    """FastAPI dependency — rejects requests without a valid session token."""
+    """FastAPI dependency - rejects requests without a valid session token."""
     token = request.headers.get("X-Admin-Token", "")
     # Also check query param for SSE (EventSource can't send custom headers)
     if not token:
@@ -207,7 +207,7 @@ async def supabase_status():
         bucket = storage_service.get_bucket_name()
         client.storage.from_(bucket).list("", options={"limit": 1})
         url = os.getenv("SUPABASE_URL", "")[:50]
-        _emit_log("info", f"✅ Supabase connected — bucket '{bucket}' ready")
+        _emit_log("info", f"✅ Supabase connected - bucket '{bucket}' ready")
         return {
             "status": "ok",
             "message": f"Connected to bucket '{bucket}'",
@@ -397,7 +397,7 @@ async def supabase_delete_all():
         _emit_log("warning", "⚠️ Deleting ALL documents from Supabase + Qdrant…")
         result = delete_all_documents()
         _emit_log("info",
-            f"✅ All documents deleted — "
+            f"✅ All documents deleted - "
             f"Supabase: {result['supabase_deleted']} files, Qdrant cleared: {result['qdrant_cleared']}"
         )
         return {"status": "ok", **result}
@@ -451,13 +451,13 @@ async def clear_qdrant():
             _emit_log("error", f"❌ Qdrant clear failed: {e}")
 
     threading.Thread(target=_run, daemon=True).start()
-    return {"status": "ok", "message": "Qdrant clear started — watch the live terminal"}
+    return {"status": "ok", "message": "Qdrant clear started - watch the live terminal"}
 
 
 @router.get("/qdrant/stats")
 async def qdrant_stats():
     """Return Qdrant collection name and vector/point count.
-    No auth required — this is a lightweight health-check metric."""
+    No auth required - this is a lightweight health-check metric."""
     try:
         from qdrant_client import QdrantClient
         client = QdrantClient(
@@ -534,7 +534,7 @@ async def empty_supabase_bucket():
 
 @router.post("/qdrant/delete-collection", dependencies=[Depends(_require_auth)])
 async def delete_qdrant_collection():
-    """PERMANENTLY drop the Qdrant collection — does NOT recreate it.
+    """PERMANENTLY drop the Qdrant collection - does NOT recreate it.
     More destructive than /qdrant/clear (which recreates an empty collection)."""
     try:
         _emit_log("warning", "💥 Permanently deleting Qdrant collection 'ucd_policies'…")
@@ -595,7 +595,7 @@ async def stop_all():
             with _process_lock:
                 _active_process = None
         else:
-            _emit_log("info", "ℹ️ No active task running — click again to stop backend")
+            _emit_log("info", "ℹ️ No active task running - click again to stop backend")
             return {"status": "ok", "message": "No active task. Click again within 3s to stop backend."}
 
         return {"status": "ok", "message": "Active task killed. Click again within 3s to stop backend."}
@@ -618,7 +618,7 @@ async def stop_all():
 
 @router.post("/ingest", dependencies=[Depends(_require_auth)])
 async def trigger_ingestion():
-    """Run ingestion pipeline — FIRST drops+recreates Qdrant collection, THEN
+    """Run ingestion pipeline - FIRST drops+recreates Qdrant collection, THEN
     downloads Markdown from Supabase, chunks, embeds, upserts into Qdrant."""
     global _active_process
     _emit_log("info", "🚀 Starting full re-ingestion pipeline…")
@@ -668,7 +668,7 @@ async def trigger_ingestion():
             _emit_log("error", f"❌ Ingestion failed (exit code {proc.returncode})")
 
     threading.Thread(target=_monitor, daemon=True).start()
-    return {"status": "ok", "message": "Ingestion started — watch the live terminal"}
+    return {"status": "ok", "message": "Ingestion started - watch the live terminal"}
 
 
 @router.post("/scrape", dependencies=[Depends(_require_auth)])
@@ -699,7 +699,7 @@ async def trigger_scrape():
             _emit_log("error", f"❌ Scraper failed (exit code {proc.returncode})")
 
     threading.Thread(target=_monitor, daemon=True).start()
-    return {"status": "ok", "message": "Scraper started — watch the live terminal"}
+    return {"status": "ok", "message": "Scraper started - watch the live terminal"}
 
 
 @router.post("/scrape-and-ingest", dependencies=[Depends(_require_auth)])
@@ -751,7 +751,7 @@ async def trigger_scrape_and_ingest():
             _emit_log("error", f"❌ Pipeline failed (exit code {proc.returncode})")
 
     threading.Thread(target=_monitor, daemon=True).start()
-    return {"status": "ok", "message": "Scrape + Ingest started — watch the live terminal"}
+    return {"status": "ok", "message": "Scrape + Ingest started - watch the live terminal"}
 
 
 # ── SSE Log stream ────────────────────────────────────────────────────────────

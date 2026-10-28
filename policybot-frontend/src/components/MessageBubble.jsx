@@ -111,7 +111,7 @@ export default function MessageBubble({ message }) {
     .join("");
   const hasContent = text.trim().length > 0;
   // "running" is only ever true for the last message while the thread is
-  // actually streaming into it — earlier stopped-empty messages stay
+  // actually streaming into it - earlier stopped-empty messages stay
   // "complete"/"incomplete" even while a later message is running.
   const isMessageRunning = message.status?.type === "running";
   const citations = message.metadata?.custom?.citations;
@@ -159,7 +159,7 @@ export default function MessageBubble({ message }) {
     setIsSpeaking(true);
   };
 
-  // Open a file on click — mimics the dashboard's openFileOnSupabase pattern:
+  // Open a file on click - mimics the dashboard's openFileOnSupabase pattern:
   // makes an API call to get a fresh signed URL, then opens it in a new tab
   const openCitationFile = async (citation, e) => {
     e.preventDefault();

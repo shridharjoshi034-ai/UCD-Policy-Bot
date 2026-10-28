@@ -117,7 +117,7 @@ def upload_file(
             if attempt < max_retries:
                 jitter = random.uniform(0.5, 2.0)
                 wait = (2 ** attempt) * jitter
-                log.warning(f"    Upload attempt {attempt}/{max_retries} failed for {remote_path} — retrying in {wait:.1f}s: {e}")
+                log.warning(f"    Upload attempt {attempt}/{max_retries} failed for {remote_path} - retrying in {wait:.1f}s: {e}")
                 time.sleep(wait)
             else:
                 log.error(f"    Upload FAILED after {max_retries} attempts for {remote_path}: {e}", exc_info=True)

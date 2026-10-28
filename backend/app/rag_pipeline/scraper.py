@@ -2,19 +2,19 @@
 UCD PolicyBot Scraper (Supabase Storage version)
 =================================================
 
-Source 1 — Governance PDFs:
+Source 1 - Governance PDFs:
 https://hub.ucd.ie/usis/W_HU_REPORTING.P_DISPLAY_QUERY?p_query=GD110-1
 
 Two-level crawl:
-  Level 1 — index page → collect all detail page links
-  Level 2 — each detail page → find "Download Document" → PDF URL
+  Level 1 - index page → collect all detail page links
+  Level 2 - each detail page → find "Download Document" → PDF URL
 
-Source 2 — Student Guides (HTML → Markdown):
+Source 2 - Student Guides (HTML → Markdown):
 https://www.ucd.ie/studentadvisers/studentguides/
 
 Two-level crawl:
-  Level 1 — index page → collect all guide category links + slugs
-  Level 2 — each guide page → scrape all section content → write one .md per guide
+  Level 1 - index page → collect all guide category links + slugs
+  Level 2 - each guide page → scrape all section content → write one .md per guide
 
 Sync logic (governance PDFs):
   - SHA-256 hash of remote file vs hash stored in index.json (in Supabase)
@@ -35,7 +35,7 @@ Storage layout (Supabase Storage bucket, no local files written for scraped cont
 
 PDF → Markdown conversion uses pymupdf4llm (needs a real file path, so each
 PDF is written to a temporary file only for the duration of the conversion,
-then deleted — it is never persisted under a project folder).
+then deleted - it is never persisted under a project folder).
 HTML → Markdown conversion uses BeautifulSoup + markdownify.
 
 All Supabase operations go through the shared app.services.storage_service.
@@ -97,7 +97,7 @@ def validate_credentials() -> None:
     """
     try:
         bucket = storage_service.ensure_bucket_exists()
-        log.info(f"Supabase credentials OK — bucket '{bucket}' is reachable.")
+        log.info(f"Supabase credentials OK - bucket '{bucket}' is reachable.")
     except Exception as e:
         raise RuntimeError(
             f"Supabase rejected the credentials/bucket during a startup check: {e}\n"
@@ -217,7 +217,7 @@ def _safe_unlink(path: Path, retries: int = 5, delay: float = 0.3) -> None:
     """
     Delete a temp file, retrying briefly on Windows if another process (e.g.
     a lingering handle inside pymupdf4llm/fitz) still has it open. Logs a
-    warning rather than crashing if it truly can't be deleted — a leftover
+    warning rather than crashing if it truly can't be deleted - a leftover
     OS temp file is harmless, unlike crashing mid-run.
     """
     for attempt in range(1, retries + 1):
@@ -226,7 +226,7 @@ def _safe_unlink(path: Path, retries: int = 5, delay: float = 0.3) -> None:
             return
         except PermissionError:
             if attempt == retries:
-                log.warning(f"    Could not delete temp file {path} (still locked) — leaving it in OS temp dir")
+                log.warning(f"    Could not delete temp file {path} (still locked) - leaving it in OS temp dir")
                 return
             time.sleep(delay)
 
@@ -513,7 +513,7 @@ def _process_one_pdf(item: dict, index: dict, bucket_name: str) -> dict | None:
     remote_hash = sha256_of_url(pdf_url)
 
     if remote_hash is None:
-        log.warning(f"    Could not compute remote hash — skipping this run: {pdf_url}")
+        log.warning(f"    Could not compute remote hash - skipping this run: {pdf_url}")
         return {"slug": slug, "action": "failed", "entry": None}
 
     if existing and stored_hash == remote_hash:
@@ -633,7 +633,7 @@ def sync_and_process(discovered: list[dict], index: dict) -> tuple[dict, dict]:
                     stats["failed"] += 1
 
             pct = done * 100 // total
-            log.info(f"  📄 PDF {done}/{total} ({pct}%) — {stats['new']} new, {stats['skipped']} skip, {stats['failed']} fail")
+            log.info(f"  📄 PDF {done}/{total} ({pct}%) - {stats['new']} new, {stats['skipped']} skip, {stats['failed']} fail")
 
     return index, stats
 
@@ -817,7 +817,7 @@ def _scrape_guide_page(url: str, title: str) -> str:
         body_parts.append(f"## {heading}\n\n{body_md}")
 
     if not sections and not intro_paras:
-        log.warning(f"    No structured content found for {url} — dumping body text")
+        log.warning(f"    No structured content found for {url} - dumping body text")
         body_parts.append(main.get_text("\n", strip=True) if main else "")
 
     return front_matter + "\n\n".join(body_parts) + "\n"
@@ -827,7 +827,7 @@ def discover_and_scrape_student_guides(index: dict) -> tuple[dict, dict]:
     stats = {"new": 0, "changed": 0, "skipped": 0, "failed": 0}
 
     log.info("=" * 60)
-    log.info(f"Student Guides Scraper — {STUDENT_GUIDES_URL}")
+    log.info(f"Student Guides Scraper - {STUDENT_GUIDES_URL}")
     log.info("=" * 60)
 
     r = http_get(STUDENT_GUIDES_URL)
@@ -960,9 +960,9 @@ def discover_and_scrape_student_guides(index: dict) -> tuple[dict, dict]:
                 stats["new" if action == "new" else "changed"] += 1
 
         pct = done * 100 // total
-        log.info(f"  📝 Guide {done}/{total} ({pct}%) — {stats['new']} new, {stats['skipped']} skip, {stats['failed']} fail")
+        log.info(f"  📝 Guide {done}/{total} ({pct}%) - {stats['new']} new, {stats['skipped']} skip, {stats['failed']} fail")
 
-    log.info(f"Student Guides — New: {stats['new']}  Changed: {stats['changed']}  "
+    log.info(f"Student Guides - New: {stats['new']}  Changed: {stats['changed']}  "
              f"Skipped: {stats['skipped']}  Failed: {stats['failed']}")
 
     return index, stats
@@ -971,7 +971,7 @@ def discover_and_scrape_student_guides(index: dict) -> tuple[dict, dict]:
 # ── Main ──────────────────────────────────────────────────────────────────────
 def main() -> None:
     log.info("=" * 60)
-    log.info("UCD PolicyBot Scraper — Governance PDFs + Student Guides → Supabase Storage")
+    log.info("UCD PolicyBot Scraper - Governance PDFs + Student Guides → Supabase Storage")
     log.info("=" * 60)
 
     validate_credentials()
